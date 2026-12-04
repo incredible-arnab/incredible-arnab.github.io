@@ -96,6 +96,7 @@ h2 .soft{color:var(--dim)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .stat{padding:26px 24px;border-right:1px solid var(--line);background:rgba(12,16,21,.6)}
 .stat:last-child{border-right:0}
+a.stat{transition:background .2s}a.stat:hover{background:var(--bg2)}
 .stat .n{font-size:40px;font-weight:600;letter-spacing:-.04em;line-height:1}
 .stat .n em{font-style:normal;color:var(--acc)}
 .stat .l{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:10px;line-height:1.5}
@@ -171,6 +172,45 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .cbox li.sel{background:var(--bg2);color:var(--tx)}
 .cbox li.sel .h{color:var(--acc)}
 
+/* gallery: horizontal timeline */
+.gtop{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.gctl{display:flex;gap:8px}
+.gctl button{width:42px;height:42px;border-radius:50%;background:var(--bg2);border:1px solid var(--line2);color:var(--tx);cursor:pointer;font-size:16px;transition:all .2s}
+.gctl button:hover:not(:disabled){border-color:var(--acc);color:var(--acc)}
+.gctl button:disabled{opacity:.3;cursor:default}
+.gprog{flex:1;height:1px;background:var(--line2);position:relative;max-width:420px}
+.gprog i{position:absolute;left:0;top:-1px;height:3px;background:var(--acc);border-radius:2px;width:0;transition:width .15s}
+.gcount{font-family:var(--mono);font-size:12px;color:var(--dim);min-width:56px;text-align:right}
+.gwrap{position:relative}
+.gwrap::before,.gwrap::after{content:"";position:absolute;top:0;bottom:0;width:60px;z-index:2;pointer-events:none;transition:opacity .3s}
+.gwrap::before{left:0;width:20px;background:linear-gradient(90deg,var(--bg),transparent);opacity:var(--fl,0)}
+.gwrap::after{right:0;background:linear-gradient(270deg,var(--bg),transparent);opacity:var(--fr,1)}
+.gtrack{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 0 6px;cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.gtrack::-webkit-scrollbar{display:none}
+.gtrack.drag{cursor:grabbing;scroll-snap-type:none}
+.gtrack.drag .gi{pointer-events:none}
+.gi{flex:0 0 auto;scroll-snap-align:start;margin:0;position:relative}
+.gi .when{position:relative;height:58px;font-family:var(--mono);font-size:12px;color:var(--mut);padding-left:2px}
+.gi .when::before{content:"";position:absolute;left:0;right:-18px;top:26px;height:1px;background:var(--line2)}
+.gi:last-child .when::before{right:0}
+.gi .when::after{content:"";position:absolute;left:0;top:21px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--acc);box-shadow:0 0 10px rgba(92,242,176,.5)}
+.gi .when .yr{position:absolute;top:-6px;left:0;font-size:22px;font-weight:600;color:var(--tx);font-family:var(--sans);letter-spacing:-.03em}
+.gi .when .ev{position:absolute;top:38px;left:0;white-space:nowrap;color:var(--dim);font-size:11px}
+.gi .when .ev b{color:var(--acc);font-weight:500}
+.gi .ph{height:clamp(260px,46vh,440px);border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);cursor:zoom-in}
+.gi img{display:block;height:100%;width:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1);user-select:none;-webkit-user-drag:none}
+.gi .ph:hover img{transform:scale(1.035)}
+.gi .ph:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (max-width:620px){.gi .ph{height:300px}.gtop{flex-wrap:wrap}.gprog{order:3;flex-basis:100%;max-width:none}}
+.lb{position:fixed;inset:0;z-index:120;background:rgba(4,6,8,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:56px 64px 28px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:calc(100vh - 140px);border-radius:10px;object-fit:contain}
+.lb .cap{margin-top:16px;color:var(--mut);font-size:15px;text-align:center;max-width:70ch}
+.lb .cap span{font-family:var(--mono);font-size:12px;color:var(--acc);margin-right:10px}
+.lb button{position:absolute;background:var(--bg2);border:1px solid var(--line2);color:var(--tx);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center}
+.lb button:hover{border-color:var(--acc);color:var(--acc)}
+.lb .x{top:16px;right:16px}.lb .pv{left:16px;top:50%}.lb .nx{right:16px;top:50%}
+@media (max-width:620px){.lb{padding:56px 12px 20px}.lb .pv,.lb .nx{top:auto;bottom:16px}}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 
@@ -211,6 +251,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a href="#research">Research</a>
       <a href="#publications">Publications</a>
       <a href="#journey">Journey</a>
+      <a href="#gallery" id="navgal">Gallery</a>
       <a href="#contact">Contact</a>
     </nav>
     <button class="kbtn" id="kopen" aria-label="Open command menu"><kbd>⌘K</kbd> menu</button>
@@ -270,7 +311,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div class="stat"><div class="n">29</div><div class="l">publications &amp; preprints<br>since 2021</div></div>
         <div class="stat"><div class="n">193</div><div class="l">citations · h-index 8<br>(Google Scholar)</div></div>
         <div class="stat"><div class="n">1<em>st</em></div><div class="l">ESDD 2026 Challenge<br>Track 2 · DFKI-SLT team</div></div>
-        <div class="stat"><div class="n">2025</div><div class="l">co-founded Gretchen AI<br>(DFKI spin-off)</div></div>
+        <a class="stat" href="https://gretchen-ai.com/en/we-won-deep-tech-award-2026/" target="_blank" rel="noopener"><div class="n">Win<em>↗</em></div><div class="l">Deep Tech Award 2026<br>AI category · Gretchen AI</div></a>
       </div>
     </div>
   </section>
@@ -328,7 +369,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div class="tl2">
           <div class="ti now"><div class="when">2025 — now</div>
             <h3><a href="https://gretchen-ai.com/en/wir/" target="_blank" rel="noopener">Co-founder · Gretchen AI ↗</a></h3>
-            <p>A DFKI spin-off I co-founded with Dr. Tim Polzehl and Daniel Röder: "TrustTech for the Age of AI". Its platform detects deepfakes and manipulated media across images, video, audio and text, for newsrooms, online platforms, public authorities and election integrity. Gretchen AI has won the Deeptech Award, the MediaTech Hub award and a VivaTech award.</p></div>
+            <p>A DFKI spin-off I co-founded with Dr. Tim Polzehl and Daniel Röder: "TrustTech for the Age of AI". Its platform detects deepfakes and manipulated media across images, video, audio and text, for newsrooms, online platforms, public authorities and election integrity. Gretchen AI won the <a href="https://gretchen-ai.com/en/we-won-deep-tech-award-2026/" target="_blank" rel="noopener" style="color:var(--acc);border-bottom:1px solid rgba(92,242,176,.35)">Deep Tech Award 2026 in the Artificial Intelligence category</a>, as well as the MediaTech Hub award and a VivaTech award.</p></div>
           <div class="ti now"><div class="when">2023 — now</div>
             <h3>Researcher · DFKI, Speech &amp; Language Technology</h3>
             <p>Berlin lab of the German Research Center for Artificial Intelligence. My research covers audio deepfake detection, spoofing-aware speaker verification and speaker anonymisation, published at ICASSP, Interspeech, Odyssey, WASPAA, SSW and SPSC. I contributed to the BMBF-funded News-Polygraph project, which builds AI to help journalists fight disinformation.</p></div>
@@ -340,6 +381,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
             <p>West Bengal, India. This is where my signal-processing foundations come from.</p></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" hidden>
+    <div class="wrap">
+      <div class="sh rv"><div class="idx"><span>05</span> / Gallery</div>
+        <h2>A timeline <span class="soft">in pictures.</span></h2></div>
+      <div class="gtop rv">
+        <div class="gctl"><button id="gprev" aria-label="Scroll back in time">←</button><button id="gnext" aria-label="Scroll forward in time">→</button></div>
+        <div class="gprog"><i id="gbar"></i></div>
+        <div class="gcount" id="gcount"></div>
+      </div>
+      <div class="gwrap rv" id="gwrap"><div class="gtrack" id="gal" tabindex="0" aria-label="Photo timeline, scroll sideways"></div></div>
+      <p class="more rv">Deep Tech Award photos © Christoph Soeder</p>
     </div>
   </section>
 
@@ -358,6 +414,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
   </section>
 </main>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="x" aria-label="Close">✕</button>
+    <button class="pv" aria-label="Previous image">←</button>
+    <button class="nx" aria-label="Next image">→</button>
+    <img id="lbimg" alt="">
+    <div class="cap" id="lbcap"></div>
+  </div>
+
 
 <footer><div class="wrap"><span>© <span id="yr">2026</span> Arnab Das · Berlin</span><span>press <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> to navigate or search papers</span></div></footer>
 
@@ -397,6 +462,23 @@ var PUBS = [
  {y:2023,t:"pv first",ti:"Emo-StarGAN: A Semi-Supervised Any-to-Many Non-Parallel Emotion-Preserving Voice Conversion",au:"S. Ghosh*, A. Das*, Y. Sinha, I. Siegert, T. Polzehl, S. Stober (*equal contribution)",ve:"Interspeech 2023",u:"https://doi.org/10.21437/interspeech.2023-191",c:14},
  {y:2022,t:"xv",ti:"TorchEsegeta: Framework for Interpretability and Explainability of Image-Based Deep Learning Models",au:"S. Chatterjee, A. Das, C. Mandal, B. Mukhopadhyay, M. Vipinraj, A. Shukla, et al.",ve:"Applied Sciences",u:"https://doi.org/10.3390/app12041834",c:38},
  {y:2021,t:"xv",ti:"Interpretability Techniques for Deep Learning Based Segmentation Models",au:"S. Chatterjee, A. Das, C. Mandal, B. Mukhopadhyay, M. Vipinraj, A. Shukla, et al.",ve:"ISMRM 2021",c:2}
+];
+
+
+/* ================= GALLERY (edit here) =================
+   Photos live in the "images" folder. Keep the list in date order (oldest first).
+   d: date label · ev: event · src: file · alt: description for screen readers · w/h: pixel size */
+var GALLERY = [
+ {d:"Aug 2023",ev:"Interspeech · Dublin",src:"images/interspeech-2023-poster.jpg",alt:"Presenting the Emo-StarGAN poster at Interspeech 2023",w:800,h:1066},
+ {d:"Aug 2023",ev:"SSW12 · Grenoble",src:"images/ssw-2023-talk.jpg",alt:"Presenting StarGAN-VC++ at the ISCA Speech Synthesis Workshop 2023",w:1280,h:960},
+ {d:"Jun 2025",ev:"VivaTech · Paris",src:"images/vivatech-gretchen-ai.jpg",alt:"The Gretchen AI team with an award at the DFKI booth at VivaTech 2025",w:1600,h:1200},
+ {d:"2025",ev:"SPSC Symposium",src:"images/spsc-2025.jpg",alt:"With colleagues at the ISCA SPSC Symposium 2025",w:1600,h:1200},
+ {d:"Apr 2026",ev:"Fake or Fact panel",src:"images/panel-fake-or-fact-demo.jpg",alt:"Demonstrating Gretchen AI's image authenticity analysis on a panel about disinformation",w:1600,h:1200},
+ {d:"Apr 2026",ev:"Fake or Fact panel",src:"images/panel-fake-or-fact.jpg",alt:"Panel 'Fake or Fact' with EUvsDisinfo and Gretchen AI",w:1600,h:1200},
+ {d:"May 2026",ev:"Deep Tech Award · Berlin",src:"images/deep-tech-award-2026-gretchen.jpg",alt:"On stage at the Deep Tech Award 2026 in front of the Gretchen AI logo",w:1600,h:1066},
+ {d:"May 2026",ev:"Deep Tech Award · Berlin",src:"images/deep-tech-award-2026-stage.jpg",alt:"Gretchen AI receives the Deep Tech Award 2026 in the Artificial Intelligence category",w:1600,h:1066},
+ {d:"May 2026",ev:"Deep Tech Award · Berlin",src:"images/deep-tech-award-2026-certificate.jpg",alt:"Holding the Deep Tech Award 2026 certificate and trophy",w:1066,h:1600},
+ {d:"Jun 2026",ev:"Odyssey · Lisbon",src:"images/odyssey-2026-talk.jpg",alt:"Presenting at Odyssey 2026 in Lisbon",w:1600,h:1600}
 ];
 
 (function(){
@@ -626,16 +708,87 @@ var PUBS = [
   if(reduce){ for(var k=0;k<W/(3*dpr);k++){ audioCol(); } score = target; }
   else requestAnimationFrame(loop);
 
+  /* ================= gallery ================= */
+  var galSec = document.getElementById('gallery'), gal = document.getElementById('gal');
+  if(!GALLERY.length){ var ng = document.getElementById('navgal'); if(ng) ng.remove(); }
+  else {
+    galSec.hidden = false;
+    var lastYear = null;
+    gal.innerHTML = GALLERY.map(function(g,i){
+      var yr = (g.d.match(/\d{4}/)||[''])[0], showYr = yr !== lastYear; lastYear = yr;
+      var mon = g.d.replace(yr,'').trim();
+      return '<figure class="gi"><div class="when">'+(showYr?'<span class="yr">'+yr+'</span>':'')+
+        '<span class="ev"><b>'+esc(mon||yr)+'</b> · '+esc(g.ev||'')+'</span></div>'+
+        '<div class="ph" tabindex="0" role="button" data-i="'+i+'" aria-label="Open photo: '+esc(g.alt||'')+'">'+
+        '<img src="'+esc(g.src)+'" alt="'+esc(g.alt||'')+'" loading="lazy" decoding="async" draggable="false"'+(g.w?' width="'+g.w+'" height="'+g.h+'"':'')+'></div></figure>';
+    }).join('');
+    /* when-labels sit above the photo; year shown only when it changes */
+    gal.querySelectorAll('.gi').forEach(function(f){ if(!f.querySelector('.yr')){ f.querySelector('.ev').style.top='38px'; } });
+
+    var gprev = document.getElementById('gprev'), gnext = document.getElementById('gnext'),
+        gbar = document.getElementById('gbar'), gcount = document.getElementById('gcount'), gwrap = document.getElementById('gwrap');
+    function gUpdate(){
+      var max = gal.scrollWidth - gal.clientWidth, x = gal.scrollLeft, p = max > 0 ? x/max : 1;
+      gbar.style.width = (p*100) + '%';
+      gprev.disabled = x <= 2; gnext.disabled = x >= max - 2;
+      gwrap.style.setProperty('--fl', x > 2 ? 1 : 0); gwrap.style.setProperty('--fr', x < max - 2 ? 1 : 0);
+      var items = gal.querySelectorAll('.gi'), first = 0;
+      for(var k=0;k<items.length;k++){ if(items[k].offsetLeft + items[k].offsetWidth/2 >= x){ first = k; break; } }
+      gcount.textContent = String(first+1).padStart(2,'0') + ' / ' + String(items.length).padStart(2,'0');
+    }
+    function gStep(dir){
+      var items = Array.prototype.slice.call(gal.querySelectorAll('.gi')), x = gal.scrollLeft, t = null;
+      if(dir > 0){ for(var k=0;k<items.length;k++){ if(items[k].offsetLeft > x + 4){ t = items[k].offsetLeft; break; } } }
+      else { for(var k=items.length-1;k>=0;k--){ if(items[k].offsetLeft < x - 4){ t = items[k].offsetLeft; break; } } }
+      if(t !== null) gal.scrollTo({left:t, behavior: reduce ? 'auto' : 'smooth'});
+    }
+    gprev.onclick = function(){ gStep(-1); }; gnext.onclick = function(){ gStep(1); };
+    gal.addEventListener('scroll', gUpdate, {passive:true}); window.addEventListener('resize', gUpdate);
+    gal.addEventListener('load', gUpdate, true); setTimeout(gUpdate, 50);
+    gal.addEventListener('keydown', function(e){ if(e.target!==gal) return; if(e.key==='ArrowRight'){ e.preventDefault(); gStep(1);} else if(e.key==='ArrowLeft'){ e.preventDefault(); gStep(-1);} });
+    /* vertical wheel → horizontal scroll while hovering the track */
+    gal.addEventListener('wheel', function(e){
+      if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){
+        var max = gal.scrollWidth - gal.clientWidth;
+        if((e.deltaY > 0 && gal.scrollLeft < max - 1) || (e.deltaY < 0 && gal.scrollLeft > 1)){ e.preventDefault(); gal.scrollLeft += e.deltaY; }
+      }
+    }, {passive:false});
+    /* mouse drag to scroll */
+    var dragging = false, moved = false, sx0 = 0, sl0 = 0;
+    gal.addEventListener('pointerdown', function(e){ if(e.pointerType !== 'mouse') return; dragging = true; moved = false; sx0 = e.clientX; sl0 = gal.scrollLeft; });
+    window.addEventListener('pointermove', function(e){ if(!dragging) return; var dx = e.clientX - sx0;
+      if(Math.abs(dx) > 5){ moved = true; gal.classList.add('drag'); } if(moved) gal.scrollLeft = sl0 - dx; });
+    window.addEventListener('pointerup', function(){ if(!dragging) return; dragging = false;
+      if(moved){ gal.classList.remove('drag'); var items = Array.prototype.slice.call(gal.querySelectorAll('.gi')), x = gal.scrollLeft, best = 0, bd = 1e9;
+        items.forEach(function(it){ var d = Math.abs(it.offsetLeft - x); if(d < bd){ bd = d; best = it.offsetLeft; } }); gal.scrollTo({left:best, behavior:'smooth'}); } });
+    var lb = document.getElementById('lb'), lbi = document.getElementById('lbimg'), lbc = document.getElementById('lbcap'), cur = 0;
+    function show(i){ cur = (i+GALLERY.length)%GALLERY.length; var g = GALLERY[cur];
+      lbi.src = g.src; lbi.alt = g.alt||g.cap||''; lbc.innerHTML = '<span>'+esc(g.d||'')+'</span>'+esc(g.ev||''); }
+    function lbOpen(i){ show(i); lb.classList.add('open'); document.body.style.overflow='hidden'; }
+    function lbClose(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+    gal.addEventListener('click', function(e){ if(moved){ moved = false; return; } var f = e.target.closest('.ph'); if(f) lbOpen(+f.dataset.i); });
+    gal.addEventListener('keydown', function(e){ var f = e.target.closest('.ph'); if(f && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); lbOpen(+f.dataset.i); } });
+    lb.querySelector('.x').onclick = lbClose;
+    lb.querySelector('.pv').onclick = function(){ show(cur-1); };
+    lb.querySelector('.nx').onclick = function(){ show(cur+1); };
+    lb.addEventListener('click', function(e){ if(e.target===lb) lbClose(); });
+    document.addEventListener('keydown', function(e){ if(!lb.classList.contains('open')) return;
+      if(e.key==='Escape') lbClose(); else if(e.key==='ArrowRight') show(cur+1); else if(e.key==='ArrowLeft') show(cur-1); });
+    var sx = null; lb.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+    lb.addEventListener('touchend', function(e){ if(sx===null) return; var dx = e.changedTouches[0].clientX - sx; if(Math.abs(dx)>50) show(cur + (dx<0?1:-1)); sx=null; });
+  }
+
   /* ================= command palette ================= */
   var items = [
     ['About','#about','section'],['Research','#research','section'],['Publications','#publications','section'],
-    ['Journey','#journey','section'],['Contact','#contact','section'],
+    ['Journey','#journey','section'],].concat(GALLERY.length?[['Gallery','#gallery','section']]:[]).concat([['Contact','#contact','section'],
     ['LinkedIn','https://www.linkedin.com/in/reacharnabdas/','link'],
     ['Google Scholar','https://scholar.google.de/citations?user=Svh_lCMAAAAJ','link'],
     ['ORCID','https://orcid.org/0000-0001-9715-1435','link'],
     ['Gretchen AI','https://gretchen-ai.com/en/','link'],
-    ['GitHub','https://github.com/incredible-arnab','link']
-  ].concat(PUBS.map(function(p){ return [p.ti, p.u || '#publications', 'paper · '+p.y]; }));
+    ['GitHub','https://github.com/incredible-arnab','link'],
+    ['Deep Tech Award 2026 (Gretchen AI)','https://gretchen-ai.com/en/we-won-deep-tech-award-2026/','link']
+  ]).concat(PUBS.map(function(p){ return [p.ti, p.u || '#publications', 'paper · '+p.y]; }));
   var ck = document.getElementById('cmdk'), cq = document.getElementById('cq'), cl = document.getElementById('cl'), sel = 0, shown = [];
   function render(){
     var q = cq.value.toLowerCase();
