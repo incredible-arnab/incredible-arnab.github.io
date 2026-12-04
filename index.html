@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arnab Das — Deepfake Detection · Media Forensics · Trustworthy AI</title>
+<meta name="description" content="Arnab Das: co-founder of Gretchen AI and researcher at DFKI Berlin. Builds AI that detects deepfakes and manipulated media across audio, image, video and text.">
+<meta property="og:title" content="Arnab Das — Real or synthetic?">
+<meta property="og:description" content="Co-founder of Gretchen AI · Researcher at DFKI Berlin · Deepfake detection and media forensics.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://incredible-arnab.github.io/">
+<meta name="theme-color" content="#07090c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090c; --bg2:#0c1015; --line:#1a2129; --line2:#26303b;
+  --tx:#e8edf2; --mut:#8b97a5; --dim:#5b6673;
+  --acc:#5cf2b0; --acc2:#7aa7ff; --warn:#ff6b6b;
+  --sans:"Geist",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--acc);color:#000}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;opacity:.28;mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%)}
+main,header,footer{position:relative;z-index:1}
+
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid{background:rgba(7,9,12,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:var(--mono);font-size:14px;display:flex;align-items:center;gap:10px;letter-spacing:.02em}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.links{display:flex;gap:28px;font-size:14px;color:var(--mut)}
+.links a:hover{color:var(--tx)}
+.kbtn{font-family:var(--mono);font-size:12px;color:var(--mut);border:1px solid var(--line2);border-radius:8px;padding:6px 10px;background:var(--bg2);cursor:pointer}
+.kbtn:hover{color:var(--tx);border-color:var(--dim)}
+.kbtn kbd{font-family:inherit;color:var(--tx)}
+
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.wrap.hero{padding-top:96px;padding-bottom:64px}
+.eyebrow{font-family:var(--mono);font-size:12.5px;color:var(--acc);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--acc)}
+h1{font-size:clamp(48px,7.2vw,94px);line-height:.98;font-weight:600;letter-spacing:-.045em}
+h1 .soft{color:var(--dim)}
+.swap{display:inline-block;color:var(--acc);min-width:4ch}
+.lede{margin-top:28px;font-size:clamp(18px,1.7vw,21px);color:var(--mut);max-width:36ch;line-height:1.5;font-weight:300}
+.lede b{color:var(--tx);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;font-weight:500;padding:12px 18px;border-radius:10px;border:1px solid var(--line2);transition:all .2s}
+.btn.pri{background:var(--tx);color:#000;border-color:var(--tx)}
+.btn.pri:hover{background:var(--acc);border-color:var(--acc)}
+.btn:not(.pri):hover{border-color:var(--mut);background:var(--bg2)}
+.btn svg{width:16px;height:16px}
+
+/* forensic console */
+.console{border:1px solid var(--line2);border-radius:16px;background:linear-gradient(180deg,#0d1218,#090c10);overflow:hidden;box-shadow:0 40px 120px -40px rgba(92,242,176,.18)}
+.cbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.cbar .tl{display:flex;gap:6px}.cbar .tl i{width:10px;height:10px;border-radius:50%;background:var(--line2);display:block}
+.mods{display:flex;gap:4px}
+.mods button{font-family:var(--mono);font-size:11px;color:var(--dim);background:transparent;border:1px solid transparent;border-radius:6px;padding:4px 9px;cursor:pointer;letter-spacing:.04em}
+.mods button:hover{color:var(--tx)}
+.mods button.on{color:var(--acc);border-color:rgba(92,242,176,.35);background:rgba(92,242,176,.06)}
+#scan{display:block;width:100%;height:280px;background:#090c10}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.readout div{padding:14px 16px;font-family:var(--mono);font-size:11px;color:var(--dim);border-right:1px solid var(--line)}
+.readout div:last-child{border-right:0}
+.readout b{display:block;font-size:17px;color:var(--tx);font-weight:500;margin-top:4px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#verdict.ok{color:var(--acc)}#verdict.bad{color:var(--warn)}#verdict.wait{color:var(--mut)}
+.cfoot{padding:10px 16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfoot span{color:var(--acc)}
+.cnote{font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:10px;text-align:right}
+
+/* sections */
+section{padding:120px 0;border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:56px}
+.sh .idx{font-family:var(--mono);font-size:12.5px;color:var(--dim);padding-top:10px}
+.sh .idx span{color:var(--acc)}
+h2{font-size:clamp(32px,4vw,52px);line-height:1.05;letter-spacing:-.035em;font-weight:600;max-width:22ch}
+h2 .soft{color:var(--dim)}
+.body{display:grid;grid-template-columns:200px 1fr;gap:40px}
+.prose{font-size:19px;color:var(--mut);max-width:62ch;font-weight:300}
+.prose p+p{margin-top:18px}
+.prose b{color:var(--tx);font-weight:500}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stat{padding:26px 24px;border-right:1px solid var(--line);background:rgba(12,16,21,.6)}
+.stat:last-child{border-right:0}
+.stat .n{font-size:40px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.stat .n em{font-style:normal;color:var(--acc)}
+.stat .l{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:10px;line-height:1.5}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card{background:var(--bg);padding:36px 32px;position:relative;overflow:hidden;transition:background .3s}
+.card:hover{background:var(--bg2)}
+.card::after{content:"";position:absolute;left:var(--mx,50%);top:var(--my,50%);width:360px;height:360px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(92,242,176,.09),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after{opacity:1}
+.card .k{font-family:var(--mono);font-size:11.5px;color:var(--acc);letter-spacing:.08em}
+.card h3{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:14px 0 12px}
+.card p{color:var(--mut);font-size:16px;max-width:46ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.tag{font-family:var(--mono);font-size:11px;color:var(--mut);border:1px solid var(--line2);border-radius:999px;padding:3px 10px}
+
+/* publications */
+.ptools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:28px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font-family:var(--mono);font-size:12px;color:var(--mut);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:7px 14px;cursor:pointer;transition:all .2s}
+.filters button:hover{color:var(--tx)}
+.filters button.on{background:var(--tx);color:#000;border-color:var(--tx)}
+.psearch{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:10px;padding:7px 12px;background:var(--bg2);min-width:240px}
+.psearch input{background:transparent;border:0;outline:none;color:var(--tx);font:inherit;font-size:14px;width:100%}
+.psearch span{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.pcount{font-family:var(--mono);font-size:12px;color:var(--dim);margin-bottom:10px}
+.pubs{list-style:none;border-top:1px solid var(--line)}
+.pub{display:grid;grid-template-columns:70px 1fr auto;gap:24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .25s}
+.pub:hover{padding-left:10px}
+.pub .yr{font-family:var(--mono);font-size:13px;color:var(--dim)}
+.pub h4{font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.35}
+.pub h4 a:hover{color:var(--acc)}
+.pub .au{font-size:14px;color:var(--dim);margin-top:6px}
+.pub .au b{color:var(--mut);font-weight:500}
+.pub .meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.pub .ve{font-family:var(--mono);font-size:11px;color:var(--mut);border:1px solid var(--line2);border-radius:6px;padding:3px 8px;white-space:nowrap}
+.pub .ve.hl{color:#000;background:var(--acc);border-color:var(--acc)}
+.pub .ci{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.more{margin-top:28px;font-family:var(--mono);font-size:13px;color:var(--mut)}
+.more a{color:var(--acc);border-bottom:1px solid rgba(92,242,176,.35)}
+
+/* timeline */
+.tl2{border-left:1px solid var(--line2);margin-left:6px}
+.ti{position:relative;padding:0 0 44px 36px}
+.ti:last-child{padding-bottom:0}
+.ti::before{content:"";position:absolute;left:-6px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--dim)}
+.ti.now::before{background:var(--acc);border-color:var(--acc);box-shadow:0 0 14px var(--acc)}
+.ti .when{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.ti h3{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:6px 0 8px}
+.ti h3 a:hover{color:var(--acc)}
+.ti p{color:var(--mut);font-size:16px;max-width:62ch}
+
+/* contact */
+.contact h2{font-size:clamp(40px,6.4vw,84px);max-width:none}
+.clinks{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:56px}
+.clinks a{background:var(--bg);padding:24px;display:flex;flex-direction:column;gap:34px;transition:background .2s}
+.clinks a:hover{background:var(--bg2)}
+.clinks a:hover .arr{transform:translate(3px,-3px);color:var(--acc)}
+.clinks .top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.clinks .arr{transition:transform .2s}
+.clinks .nm{font-size:19px;font-weight:500;letter-spacing:-.01em}
+footer{border-top:1px solid var(--line);padding:32px 0;font-family:var(--mono);font-size:12px;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* command palette */
+.cmdk{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding-top:16vh}
+.cmdk.open{display:flex}
+.cbox{width:min(560px,92vw);background:#0d1117;border:1px solid var(--line2);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.cbox input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:18px 20px;font:inherit;font-size:16px;color:var(--tx);outline:none}
+.cbox ul{list-style:none;max-height:340px;overflow:auto;padding:8px}
+.cbox li{padding:11px 12px;border-radius:8px;display:flex;justify-content:space-between;gap:12px;cursor:pointer;font-size:15px;color:var(--mut)}
+.cbox li .h{font-family:var(--mono);font-size:11px;color:var(--dim);white-space:nowrap}
+.cbox li.sel{background:var(--bg2);color:var(--tx)}
+.cbox li.sel .h{color:var(--acc)}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .wrap.hero{padding-top:120px;padding-bottom:88px}
+  .sh,.body{grid-template-columns:1fr;gap:16px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .cards{grid-template-columns:1fr}
+  .clinks{grid-template-columns:repeat(2,1fr)}
+  .links{display:none}
+  section{padding:88px 0}
+}
+@media (max-width:620px){
+  .wrap{padding:0 20px}
+  .pub{grid-template-columns:1fr;gap:8px}
+  .pub .meta{flex-direction:row;align-items:center;gap:10px}
+  .clinks{grid-template-columns:1fr}
+  .readout b{font-size:14px}
+  #scan{height:220px}
+  .cbar .tl{display:none}
+  .psearch{min-width:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand"><span class="dot"></span>arnab.das</a>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="kbtn" id="kopen" aria-label="Open command menu"><kbd>⌘K</kbd> menu</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow rv">Deepfake detection · Berlin</div>
+      <h1 class="rv">Arnab Das<span class="soft">.</span><br><span class="soft">Is this</span> <span class="swap" id="swap">voice</span><br>real?</h1>
+      <p class="lede rv">I build AI that tells <b>authentic media</b> from <b>synthetic and manipulated media</b> across audio, images, video and text. Co-founder of <b>Gretchen AI</b> · Researcher at <b>DFKI</b>.</p>
+      <div class="cta rv">
+        <a class="btn pri" href="#publications">Explore the research
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="btn" href="https://gretchen-ai.com/en/" target="_blank" rel="noopener">Gretchen AI
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 11l6-6M6 5h5v5"/></svg></a>
+      </div>
+    </div>
+
+    <div class="rv">
+      <div class="console" aria-label="Animated illustration of a multimodal deepfake detector analysing audio, image and video">
+        <div class="cbar">
+          <div class="tl"><i></i><i></i><i></i></div>
+          <div class="mods" role="tablist" aria-label="Modality">
+            <button data-m="0" class="on">AUDIO</button>
+            <button data-m="1">IMAGE</button>
+            <button data-m="2">VIDEO</button>
+          </div>
+          <div id="clock">00:00.0</div>
+        </div>
+        <canvas id="scan"></canvas>
+        <div class="readout">
+          <div>INPUT<b id="inp">#0001</b></div>
+          <div>FAKE SCORE<b id="score">0.000</b></div>
+          <div>VERDICT<b id="verdict" class="wait">analysing</b></div>
+        </div>
+        <div class="cfoot">&gt; <span id="log">booting forensic pipeline …</span></div>
+      </div>
+      <div class="cnote">illustrative simulation</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sh rv"><div class="idx"><span>01</span> / About</div>
+        <h2>Trust tech for the age of <span class="soft">generative AI.</span></h2></div>
+      <div class="body rv">
+        <div></div>
+        <div class="prose">
+          <p>Generative AI can now produce a convincing voice, face or video in seconds. My work is about the opposite problem: <b>finding out reliably whether content is real</b>, and explaining why. This takes detectors that hold up on messy real-world data and on attacks they've never seen, and that a journalist, a platform or a court can actually trust.</p>
+          <p>I'm a researcher in the <b>Speech &amp; Language Technology</b> group at the German Research Center for Artificial Intelligence (DFKI) in Berlin. In 2025 I <b>co-founded Gretchen AI</b>, a DFKI spin-off that turns this research into a multimodal verification platform for newsrooms, platforms and public institutions. Before that I worked on <b>explainable AI and medical imaging</b> at Otto-von-Guericke-University Magdeburg.</p>
+        </div>
+      </div>
+      <div class="stats rv">
+        <div class="stat"><div class="n">29</div><div class="l">publications &amp; preprints<br>since 2021</div></div>
+        <div class="stat"><div class="n">193</div><div class="l">citations · h-index 8<br>(Google Scholar)</div></div>
+        <div class="stat"><div class="n">1<em>st</em></div><div class="l">ESDD 2026 Challenge<br>Track 2 · DFKI-SLT team</div></div>
+        <div class="stat"><div class="n">2025</div><div class="l">co-founded Gretchen AI<br>(DFKI spin-off)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section id="research">
+    <div class="wrap">
+      <div class="sh rv"><div class="idx"><span>02</span> / Research</div>
+        <h2>Detecting what's fake, <span class="soft">protecting what's real.</span></h2></div>
+      <div class="cards rv">
+        <div class="card"><div class="k">01 — MULTIMODAL FORENSICS</div><h3>Deepfake &amp; manipulation detection</h3>
+          <p>At Gretchen AI: one platform that checks images, video, audio and text for synthetic or manipulated content, and puts the result in context by checking the source and metadata.</p>
+          <div class="tags"><span class="tag">Image</span><span class="tag">Video</span><span class="tag">Audio</span><span class="tag">Text</span><span class="tag">Context analysis</span></div></div>
+        <div class="card"><div class="k">02 — AUDIO DEEPFAKES</div><h3>Spoofing &amp; synthetic speech detection</h3>
+          <p>Detectors that generalise to unseen attacks and in-the-wild audio, localise spoofed segments and secure speaker verification. Also DeepFense, an open framework for building robust detectors.</p>
+          <div class="tags"><span class="tag">SSL fusion</span><span class="tag">Mamba</span><span class="tag">SASV</span><span class="tag">Spoof localisation</span></div></div>
+        <div class="card"><div class="k">03 — EXPLAINABILITY</div><h3>Explainable &amp; trustworthy AI</h3>
+          <p>Making black-box models auditable: measuring how much evidence actually drives a deepfake decision, and building interpretability toolkits for deep vision models.</p>
+          <div class="tags"><span class="tag">Evidence subspaces</span><span class="tag">TorchEsegeta</span><span class="tag">XAI</span></div></div>
+        <div class="card"><div class="k">04 — PRIVACY</div><h3>Voice &amp; audiovisual anonymisation</h3>
+          <p>Removing a person's identity from speech and video while keeping emotion and meaning, for example to protect patients in remote psychotherapy. I also make the privacy evaluations themselves more rigorous.</p>
+          <div class="tags"><span class="tag">Voice conversion</span><span class="tag">kNN-VC</span><span class="tag">VoicePrivacy</span><span class="tag">Emotion</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <div class="wrap">
+      <div class="sh rv"><div class="idx"><span>03</span> / Publications</div>
+        <h2>Papers &amp; preprints.</h2></div>
+      <div class="ptools rv">
+        <div class="filters" role="group" aria-label="Filter publications">
+          <button class="on" data-f="all">All</button>
+          <button data-f="df">Deepfake detection</button>
+          <button data-f="pv">Privacy &amp; voice</button>
+          <button data-f="xv">XAI &amp; vision</button>
+          <button data-f="first">First author</button>
+        </div>
+        <label class="psearch"><span>/</span><input id="pq" type="search" placeholder="Search papers…" aria-label="Search papers"></label>
+      </div>
+      <div class="pcount rv" id="pcount"></div>
+      <ul class="pubs rv" id="pubs"></ul>
+      <p class="more rv">Live citation counts → <a href="https://scholar.google.de/citations?user=Svh_lCMAAAAJ" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://orcid.org/0000-0001-9715-1435" target="_blank" rel="noopener">ORCID</a></p>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey">
+    <div class="wrap">
+      <div class="sh rv"><div class="idx"><span>04</span> / Journey</div>
+        <h2>From research lab <span class="soft">to deep-tech startup.</span></h2></div>
+      <div class="body rv">
+        <div></div>
+        <div class="tl2">
+          <div class="ti now"><div class="when">2025 — now</div>
+            <h3><a href="https://gretchen-ai.com/en/wir/" target="_blank" rel="noopener">Co-founder · Gretchen AI ↗</a></h3>
+            <p>A DFKI spin-off I co-founded with Dr. Tim Polzehl and Daniel Röder: "TrustTech for the Age of AI". Its platform detects deepfakes and manipulated media across images, video, audio and text, for newsrooms, online platforms, public authorities and election integrity. Gretchen AI has won the Deeptech Award, the MediaTech Hub award and a VivaTech award.</p></div>
+          <div class="ti now"><div class="when">2023 — now</div>
+            <h3>Researcher · DFKI, Speech &amp; Language Technology</h3>
+            <p>Berlin lab of the German Research Center for Artificial Intelligence. My research covers audio deepfake detection, spoofing-aware speaker verification and speaker anonymisation, published at ICASSP, Interspeech, Odyssey, WASPAA, SSW and SPSC. I contributed to the BMBF-funded News-Polygraph project, which builds AI to help journalists fight disinformation.</p></div>
+          <div class="ti"><div class="when">2019 — 2023</div>
+            <h3>M.Sc. Computer Science · Otto-von-Guericke-University Magdeburg</h3>
+            <p>Research on explainable deep learning (TorchEsegeta), MRI reconstruction, medical image segmentation and tracking of interventional tools in CT-guided procedures, and the first work on emotion-preserving voice conversion.</p></div>
+          <div class="ti"><div class="when">2007 — 2011</div>
+            <h3>B.Tech. Electronics &amp; Communication · Kalyani Government Engineering College</h3>
+            <p>West Bengal, India. This is where my signal-processing foundations come from.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="eyebrow rv">Contact</div>
+      <h2 class="rv">Let's make synthetic media <span class="soft">verifiable.</span></h2>
+      <div class="clinks rv">
+        <a href="https://www.linkedin.com/in/reacharnabdas/" target="_blank" rel="noopener"><div class="top"><span>01</span><span class="arr">↗</span></div><div class="nm">LinkedIn</div></a>
+        <a href="https://scholar.google.de/citations?user=Svh_lCMAAAAJ" target="_blank" rel="noopener"><div class="top"><span>02</span><span class="arr">↗</span></div><div class="nm">Google Scholar</div></a>
+        <a href="https://orcid.org/0000-0001-9715-1435" target="_blank" rel="noopener"><div class="top"><span>03</span><span class="arr">↗</span></div><div class="nm">ORCID</div></a>
+        <a href="https://gretchen-ai.com/en/" target="_blank" rel="noopener"><div class="top"><span>04</span><span class="arr">↗</span></div><div class="nm">Gretchen AI</div></a>
+        <a href="https://github.com/incredible-arnab" target="_blank" rel="noopener"><div class="top"><span>05</span><span class="arr">↗</span></div><div class="nm">GitHub</div></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Arnab Das · Berlin</span><span>press <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> to navigate or search papers</span></div></footer>
+
+<div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Command menu">
+  <div class="cbox"><input id="cq" placeholder="Jump to a section or paper…" autocomplete="off"><ul id="cl"></ul></div>
+</div>
+
+<script>
+/* ================= PUBLICATIONS (edit here) =================
+   t: tags → df = deepfake detection, pv = privacy & voice, xv = XAI & vision
+   c: citations (Google Scholar, Dec 2026) · hl: highlight badge text            */
+var PUBS = [
+ {y:2026,t:"df",ti:"Spoof Localization as Boundary Regression",au:"Y. Xiao, X. Wang, Y. El Kheir, F. Kallel, A. Das, T. Polzehl, S. Möller, N. T. Vu",ve:"arXiv",u:"https://arxiv.org/abs/2611.29085"},
+ {y:2026,t:"df xv",ti:"Evidence Subspace Projection: Measuring How Much Evidence Explains Deepfake Detection in Self-Supervised Speech Models",au:"Y. Xiao, C.-W. Lin, X. Wang, Y. El Kheir, A. Das, T. Polzehl, S. Möller, N. T. Vu",ve:"arXiv",u:"https://arxiv.org/abs/2607.11538",c:1},
+ {y:2026,t:"df",ti:"The DFKI-SLT System for ESDD 2026: BiCrossMamba-ST with Attentive SSL Fusion",au:"Y. El Kheir, A. Das, E. E. Erdogan, F. Kallel, T. Polzehl, S. Möller",ve:"ICASSP 2026",hl:"ESDD 2026 · 1st place",c:1},
+ {y:2026,t:"df",ti:"DeepFense: A Unified, Modular, and Extensible Framework for Robust Deepfake Audio Detection",au:"Y. El Kheir, A. Das, Y. Xiao, X. Wang, F. Kallel, E. E. Erdogan, N. T. Vu, T. Polzehl, et al.",ve:"arXiv",u:"https://arxiv.org/abs/2604.08450",c:5},
+ {y:2026,t:"df first",ti:"DFKI-Speech System for WildSpoof Challenge: A Robust Framework for SASV In-the-Wild",au:"A. Das, Y. El Kheir, E. E. Erdogan, F. Kallel, T. Polzehl, S. Möller",ve:"arXiv",u:"https://arxiv.org/abs/2602.02286"},
+ {y:2026,t:"pv",ti:"Content Leakage in LibriSpeech and Its Impact on the Privacy Evaluation of Speaker Anonymization",au:"C. Franzreb, A. Das, T. Polzehl, S. Möller",ve:"arXiv",u:"https://arxiv.org/abs/2601.13107",c:6},
+ {y:2026,t:"df first",ti:"Can SSL Frontend Generalize to All-Type Audio Spoofing?",au:"A. Das, Y. El Kheir, F. Ritter-Gutierrez, T. Polzehl, S. Möller",ve:"Odyssey 2026",c:1},
+ {y:2025,t:"df",ti:"A Parameter-Efficient Multi-Scale Convolutional Adapter for Synthetic Speech Detection",au:"Y. El Kheir, F. Ritter-Gutierrez, A. Das, T. Polzehl, S. Möller",ve:"arXiv",u:"https://arxiv.org/abs/2510.24852",c:1},
+ {y:2025,t:"df first",ti:"Generalizable Audio Spoofing Detection using Non-Semantic Representations",au:"A. Das, Y. El Kheir, C. Franzreb, T. Herzig, T. Polzehl, S. Möller",ve:"arXiv",u:"https://arxiv.org/abs/2509.00186",c:6},
+ {y:2025,t:"pv",ti:"Improving the Speaker Anonymization Evaluation's Robustness to Target Speakers with Adversarial Learning",au:"C. Franzreb, A. Das, T. Polzehl, S. Möller",ve:"arXiv",u:"https://arxiv.org/abs/2508.09803",c:2},
+ {y:2025,t:"df",ti:"Two Views, One Truth: Spectral and Self-Supervised Features Fusion for Robust Speech Deepfake Detection",au:"Y. El Kheir, A. Das, E. E. Erdogan, F. Ritter-Gutierrez, T. Polzehl, S. Möller",ve:"IEEE WASPAA 2025",u:"https://arxiv.org/abs/2507.20417",c:21},
+ {y:2025,t:"pv",ti:"Private kNN-VC: Interpretable Anonymization of Converted Speech",au:"C. Franzreb, A. Das, T. Polzehl, S. Möller",ve:"arXiv",u:"https://arxiv.org/abs/2505.17584",c:16},
+ {y:2025,t:"xv first",ti:"Exploring Foundation Model Fusion Effectiveness and Explainability for Stylistic Analysis of Emotional Podcast Data",au:"A. Das, C. Franzreb, T. Polzehl, S. Möller",ve:"FICC 2025",u:"https://doi.org/10.1007/978-3-031-84457-7_23",c:2},
+ {y:2025,t:"pv",ti:"Optimizing the Dataset for the Privacy Evaluation of Speaker Anonymizers",au:"C. Franzreb, A. Das, T. Polzehl, S. Möller",ve:"SPSC 2025",c:6},
+ {y:2024,t:"pv first",ti:"Comparing Speech Anonymization Efficacy by Voice Conversion Using KNN and Disentangled Speaker Feature Representations",au:"A. Das, C. Franzreb, T. Herzig, P. Pirlet, T. Polzehl",ve:"SPSC 2024",u:"https://doi.org/10.21437/spsc.2024-20",c:15},
+ {y:2024,t:"pv first",ti:"Speecher: Towards Privacy Ensuring Decoder Only Speech Reconstruction Through Disentanglement for German Speech Anonymization Using Any-to-Many Voice Conversion",au:"A. Das, C. Franzreb, S. Ghosh, T. Polzehl, S. Möller",ve:"SPSC 2024",u:"https://doi.org/10.21437/spsc.2024-15",c:4},
+ {y:2024,t:"pv",ti:"Towards Audiovisual Anonymization for Remote Psychotherapy: a Subjective Evaluation",au:"C. Franzreb, A. Das, H. Gieseler, E. C. Jahn, T. Polzehl, S. Möller",ve:"SPSC 2024",u:"https://doi.org/10.21437/spsc.2024-17",c:10},
+ {y:2024,t:"pv first",ti:"System Description for Voice Privacy Challenge 2024",au:"A. Das, C. Franzreb, T. Herzig, P. Pirlet, T. Polzehl",ve:"VoicePrivacy 2024",c:3},
+ {y:2024,t:"pv",ti:"Anonymising Elderly and Pathological Speech: Voice Conversion Using DDSP and Query-by-Example",au:"S. Ghosh, M. Jouaiti, A. Das, Y. Sinha, T. Polzehl, I. Siegert, S. Stober",ve:"Interspeech 2024",u:"https://doi.org/10.21437/interspeech.2024-328",c:23},
+ {y:2023,t:"xv first",ti:"PI-RADS v2 Compliant Automated Segmentation of Prostate Zones Using Co-training Motivated Multi-task Dual-Path CNN",au:"A. Das, S. Ghosh, S. Stober",ve:"arXiv",u:"https://arxiv.org/abs/2309.12970"},
+ {y:2023,t:"xv",ti:"Unboxing the Black-Box of Deep Learning Based Reconstruction of Undersampled MRIs",au:"S. Chatterjee, A. Das, R. Khatun, A. Nürnberger",ve:"XAI.it 2023",c:1},
+ {y:2023,t:"pv first",ti:"StarGAN-VC++: Towards Emotion Preserving Voice Conversion Using Deep Embeddings",au:"A. Das, S. Ghosh, T. Polzehl, I. Siegert, S. Stober",ve:"ISCA SSW 2023",u:"https://doi.org/10.21437/ssw.2023-13",c:13},
+ {y:2023,t:"xv",ti:"Deep Learning-based Marker-less Pose Estimation of Interventional Tools using Surrogate Keypoints",au:"G. Gulamhussene, J. Spiegel, A. Das, M. Rak, C. Hansen",ve:"BVM 2023",u:"https://doi.org/10.1007/978-3-658-41657-7_63"},
+ {y:2023,t:"xv",ti:"Needle Tip Tracking During CT-guided Interventions using Fuzzy Segmentation",au:"G. Gulamhussene, A. Das, J. Spiegel, D. Punzet, M. Rak, C. Hansen",ve:"BVM 2023",u:"https://doi.org/10.1007/978-3-658-41657-7_62",c:2},
+ {y:2023,t:"pv first",ti:"Emo-StarGAN: A Semi-Supervised Any-to-Many Non-Parallel Emotion-Preserving Voice Conversion",au:"S. Ghosh*, A. Das*, Y. Sinha, I. Siegert, T. Polzehl, S. Stober (*equal contribution)",ve:"Interspeech 2023",u:"https://doi.org/10.21437/interspeech.2023-191",c:14},
+ {y:2022,t:"xv",ti:"TorchEsegeta: Framework for Interpretability and Explainability of Image-Based Deep Learning Models",au:"S. Chatterjee, A. Das, C. Mandal, B. Mukhopadhyay, M. Vipinraj, A. Shukla, et al.",ve:"Applied Sciences",u:"https://doi.org/10.3390/app12041834",c:38},
+ {y:2021,t:"xv",ti:"Interpretability Techniques for Deep Learning Based Segmentation Models",au:"S. Chatterjee, A. Das, C. Mandal, B. Mukhopadhyay, M. Vipinraj, A. Shukla, et al.",ve:"ISMRM 2021",c:2}
+];
+
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+  /* header */
+  var hdr = document.getElementById('hdr');
+  function onScroll(){ hdr.classList.toggle('solid', window.scrollY > 20); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* reveal */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.08});
+  document.querySelectorAll('.rv').forEach(function(el,i){
+    if(el.closest('.hero')) el.style.transitionDelay = (i*90) + 'ms';
+    io.observe(el);
+  });
+
+  /* card glow */
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('pointermove', function(e){
+      var r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  /* publications */
+  var pubsEl = document.getElementById('pubs'), pq = document.getElementById('pq'), pc = document.getElementById('pcount'), filt = 'all';
+  function author(a){ return esc(a).replace(/A\. Das\*?/, function(m){ return '<b>'+m+'</b>'; }); }
+  function renderPubs(){
+    var q = pq.value.trim().toLowerCase();
+    var list = PUBS.filter(function(p){
+      if(filt !== 'all' && p.t.split(' ').indexOf(filt) < 0) return false;
+      if(q && (p.ti+' '+p.au+' '+p.ve+' '+p.y).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    pc.textContent = list.length + ' of ' + PUBS.length + ' papers';
+    pubsEl.innerHTML = list.map(function(p){
+      var title = p.u ? '<a href="'+p.u+'" target="_blank" rel="noopener">'+esc(p.ti)+'</a>' : esc(p.ti);
+      return '<li class="pub"><div class="yr">'+p.y+'</div><div><h4>'+title+'</h4><div class="au">'+author(p.au)+'</div></div>'+
+        '<div class="meta">'+(p.hl?'<span class="ve hl">'+esc(p.hl)+'</span>':'')+'<span class="ve">'+esc(p.ve)+'</span>'+
+        (p.c?'<span class="ci">cited '+p.c+'×</span>':'')+'</div></li>';
+    }).join('') || '<li class="pub"><div></div><div class="au">No papers match.</div></li>';
+  }
+  var fb = document.querySelectorAll('.filters button');
+  fb.forEach(function(b){ b.addEventListener('click', function(){
+    fb.forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); filt = b.dataset.f; renderPubs();
+  }); });
+  pq.addEventListener('input', renderPubs);
+  renderPubs();
+
+  /* rotating word in headline */
+  var words = ['voice','image','video','face','story'], wi = 0, sw = document.getElementById('swap');
+  function rotate(){ wi = (wi+1)%words.length; sw.textContent = words[wi]; }
+
+  /* ================= multimodal forensic console ================= */
+  var cv = document.getElementById('scan'), ctx = cv.getContext('2d');
+  var W, H, dpr;
+  var inpEl = document.getElementById('inp'), scEl = document.getElementById('score'),
+      vEl = document.getElementById('verdict'), logEl = document.getElementById('log'),
+      clk = document.getElementById('clock'), modBtns = document.querySelectorAll('.mods button');
+  var mode = 0, modeT = 0, MODE_DUR = 7000, sample = 1, score = 0, target = 0, fake = false, manual = false;
+  var LOGS = [
+    ['audio frontend: SSL + spectral fusion','backend: BiCrossMamba-ST','scoring 4 s segments @ 16 kHz','localising spoofed boundaries'],
+    ['image: patch-level artefact analysis','frequency-domain fingerprinting','checking metadata & source','building evidence heatmap'],
+    ['video: frame-wise detector','temporal consistency check','face-region tracking','aggregating clip-level evidence']
+  ];
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var r = cv.getBoundingClientRect();
+    W = Math.max(1, Math.round(r.width * dpr)); H = Math.max(1, Math.round(r.height * dpr));
+    cv.width = W; cv.height = H;
+    ctx.fillStyle = '#090c10'; ctx.fillRect(0,0,W,H);
+  }
+  resize(); window.addEventListener('resize', function(){ resize(); startMode(mode); });
+
+  function hash(n){ n = Math.sin(n*127.1)*43758.5453; return n - Math.floor(n); }
+
+  /* procedural "scene" textures for image / video */
+  function scene(seed, w, h, shift){
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    var x = c.getContext('2d'), id = x.createImageData(w,h), d = id.data;
+    for(var j=0;j<h;j++) for(var i=0;i<w;i++){
+      var u = (i+shift)/w, v = j/h;
+      var n = .5 + .22*Math.sin(u*5.1+seed) + .16*Math.sin(v*6.3+u*2.2+seed*1.7) + .1*Math.sin((u+v)*11+seed*3.1) + .05*Math.sin(u*23+v*17+seed);
+      var hz = v < .42 + .08*Math.sin(u*4+seed) ? 1 : 0;   // horizon split
+      var k = (j*w+i)*4;
+      if(hz){ d[k]=18+60*n; d[k+1]=40+90*n; d[k+2]=70+120*n; }
+      else  { d[k]=12+40*n; d[k+1]=60+110*n; d[k+2]=55+70*n; }
+      d[k+3]=255;
+    }
+    x.putImageData(id,0,0); return c;
+  }
+  var img = null, frames = [], region = null, flagged = [];
+
+  function startMode(m){
+    mode = m; modeT = 0; sample++;
+    fake = Math.random() < .55;
+    target = fake ? .86 + Math.random()*.12 : .02 + Math.random()*.08;
+    score = 0;
+    modBtns.forEach(function(b,i){ b.classList.toggle('on', i===m); });
+    ctx.fillStyle = '#090c10'; ctx.fillRect(0,0,W,H);
+    var s = Math.random()*100;
+    if(m === 1){ img = scene(s, 120, 72, 0); region = {x:.25+Math.random()*.4, y:.2+Math.random()*.4, r:.13+Math.random()*.07}; }
+    if(m === 2){ frames = []; for(var i=0;i<6;i++) frames.push(scene(s, 60, 40, i*5));
+                 flagged = fake ? [2+Math.floor(Math.random()*2), 4] : []; }
+    logEl.textContent = LOGS[m][0];
+    words.indexOf(['voice','image','video'][m]) > -1 && (sw.textContent = ['voice','image','video'][m]);
+  }
+
+  /* AUDIO: scrolling spectrogram */
+  var frame = 0, f0 = .22, f0v = 0;
+  function audioCol(){
+    var s = 3*dpr, bins = Math.ceil(H/dpr/2), bh = H/bins, x = W - s, t = frame*.035;
+    ctx.drawImage(cv, s, 0, W-s, H, 0, 0, W-s, H);
+    var energy = .35 + .45*Math.max(0, Math.sin(t*1.7)*Math.sin(t*.53+1)) + .15*hash(frame*.7);
+    var pause = Math.sin(t*.9) < -.75;
+    f0v += (hash(frame*1.3)-.5)*.004; f0v *= .96; f0 = Math.max(.12, Math.min(.3, f0+f0v));
+    var spoofNow = fake && modeT > 2200;
+    for(var i=0;i<bins;i++){
+      var nf = i/bins, v = .08 + .12*hash(frame*3.1+i*7.7);
+      if(!pause){
+        for(var h=1;h<9;h++){ var d = Math.abs(nf - f0*h*.42); v += energy*Math.exp(-d*d*9000)*(1.1-h*.1); }
+        v += energy*.25*Math.exp(-Math.pow(nf-.35,2)*60);
+        if(!spoofNow) v += .12*hash(frame*.37+i*1.9)*nf; else if(nf>.78) v *= .25;
+        if(spoofNow && i%9===0) v += .18;
+      }
+      v = Math.max(0, Math.min(1, v));
+      var r = spoofNow ? 30+225*Math.pow(v,1.2) : 10+70*v, g = spoofNow ? 20+150*Math.pow(v,2) : 20+215*Math.pow(v,1.4), b = spoofNow ? 40+60*v : 50+150*v;
+      ctx.fillStyle = 'rgb('+(r|0)+','+(g|0)+','+(b|0)+')';
+      ctx.fillRect(x, H - (i+1)*bh, s, bh+1);
+    }
+    frame++;
+  }
+
+  /* IMAGE: patch scan with evidence heatmap */
+  function drawImage(p){
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(img, 0, 0, W, H);
+    var cs = Math.round(26*dpr), sy = p*H*1.05;
+    for(var y=0;y<H;y+=cs) for(var x=0;x<W;x+=cs){
+      if(y+cs > sy) continue;
+      var cx = (x+cs/2)/W, cy = (y+cs/2)/H, dx = cx-region.x, dy = (cy-region.y)*H/W;
+      var inR = fake && Math.sqrt(dx*dx+dy*dy) < region.r;
+      ctx.fillStyle = inR ? 'rgba(255,90,90,'+(.28+.2*hash(x*7+y))+')' : 'rgba(92,242,176,'+(.03+.05*hash(x+y*3))+')';
+      ctx.fillRect(x+1, y+1, cs-2, cs-2);
+    }
+    ctx.strokeStyle = 'rgba(232,237,242,.07)'; ctx.lineWidth = 1;
+    for(var gx=0; gx<W; gx+=cs){ ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,Math.min(sy,H)); ctx.stroke(); }
+    if(p < 1){ ctx.fillStyle = 'rgba(92,242,176,.9)'; ctx.fillRect(0, sy, W, 2*dpr);
+      var gr = ctx.createLinearGradient(0, sy-40*dpr, 0, sy); gr.addColorStop(0,'rgba(92,242,176,0)'); gr.addColorStop(1,'rgba(92,242,176,.18)');
+      ctx.fillStyle = gr; ctx.fillRect(0, sy-40*dpr, W, 40*dpr); }
+    if(p >= 1 && fake){
+      var bx = (region.x-region.r)*W, by = region.y*H - region.r*W, bw = region.r*2*W;
+      ctx.strokeStyle = '#ff6b6b'; ctx.lineWidth = 1.5*dpr; ctx.strokeRect(bx, by, bw, bw);
+      ctx.fillStyle = '#ff6b6b'; ctx.font = (11*dpr)+'px "Geist Mono", monospace';
+      ctx.fillText('generated region · p='+target.toFixed(2), bx, Math.max(14*dpr, by-6*dpr));
+    }
+  }
+
+  /* VIDEO: frame strip + temporal score curve */
+  function drawVideo(p){
+    ctx.fillStyle = '#090c10'; ctx.fillRect(0,0,W,H);
+    var n = frames.length, cols = 3, rows = Math.ceil(n/cols), pad = 10*dpr, top = 14*dpr;
+    var fw = (W - pad*(cols+1))/cols, fh = Math.min(fw*.62, (H*.66 - top - pad*rows)/rows);
+    var head = p*n;
+    ctx.font = (10*dpr)+'px "Geist Mono", monospace';
+    for(var i=0;i<n;i++){
+      var x = pad + (i%cols)*(fw+pad), y = top + Math.floor(i/cols)*(fh+pad);
+      ctx.globalAlpha = i < head ? 1 : .3;
+      ctx.drawImage(frames[i], x, y, fw, fh);
+      ctx.globalAlpha = 1;
+      var done = i < Math.floor(head), bad = done && flagged.indexOf(i) > -1;
+      ctx.strokeStyle = bad ? '#ff6b6b' : (done ? 'rgba(92,242,176,.7)' : 'rgba(232,237,242,.15)');
+      ctx.lineWidth = (bad?2:1)*dpr; ctx.strokeRect(x, y, fw, fh);
+      ctx.fillStyle = 'rgba(7,9,12,.7)'; ctx.fillRect(x, y+fh-16*dpr, bad?110*dpr:44*dpr, 16*dpr);
+      ctx.fillStyle = bad ? '#ff6b6b' : '#8b97a5';
+      ctx.fillText('f'+String(i*12).padStart(3,'0') + (bad?' · Δ temporal':''), x+5*dpr, y+fh-5*dpr);
+    }
+    var gridBottom = top + rows*(fh+pad);
+    // score curve
+    var cy0 = gridBottom + 6*dpr, ch = H - cy0 - 10*dpr;
+    ctx.strokeStyle = 'rgba(232,237,242,.1)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(pad, cy0+ch*.5); ctx.lineTo(W-pad, cy0+ch*.5); ctx.stroke();
+    ctx.fillStyle = '#5b6673'; ctx.fillText('threshold', W-pad-60*dpr, cy0+ch*.5-4*dpr);
+    ctx.beginPath();
+    var steps = 120, lim = Math.floor(steps*p);
+    for(var k=0;k<=lim;k++){
+      var fx = k/steps, fi = Math.floor(fx*n), near = flagged.indexOf(fi) > -1;
+      var val = (near ? .7 + .2*Math.sin(k*.8) : .12 + .08*Math.sin(k*.5)) + .05*hash(k+sample*13);
+      var px = pad + fx*(W-2*pad), py = cy0 + ch*(1-val);
+      k ? ctx.lineTo(px,py) : ctx.moveTo(px,py);
+    }
+    ctx.strokeStyle = fake ? '#ff6b6b' : '#5cf2b0'; ctx.lineWidth = 1.5*dpr; ctx.stroke();
+    var hx = pad + Math.min(p,1)*(W-2*pad);
+    ctx.fillStyle = 'rgba(232,237,242,.6)'; ctx.fillRect(hx, cy0, 1*dpr, ch);
+  }
+
+  var last = 0, t0 = performance.now(), acc = 0;
+  function loop(ts){
+    var dt = last ? Math.min(ts-last, 100) : 16; last = ts; modeT += dt;
+    var p = Math.min(1, modeT/(MODE_DUR*.78));
+    if(mode === 0){ acc += dt; var n=0; while(acc > 22 && n < 4){ audioCol(); acc -= 22; n++; } }
+    else if(mode === 1) drawImage(p);
+    else drawVideo(p);
+
+    var reveal = mode === 0 ? Math.min(1, modeT/3200) : p;
+    score += ((target*reveal) - score) * .06;
+    inpEl.textContent = ['aud','img','vid'][mode] + '_' + String(sample).padStart(4,'0');
+    scEl.textContent = score.toFixed(3);
+    if(reveal < 1){ vEl.textContent = 'analysing'; vEl.className = 'wait'; }
+    else { var bad = score > .5; vEl.textContent = bad ? (mode===0?'spoofed':'manipulated') : 'authentic'; vEl.className = bad ? 'bad' : 'ok'; }
+    var li = Math.min(3, Math.floor(modeT/(MODE_DUR/4))); logEl.textContent = LOGS[mode][li];
+
+    var e = (ts - t0)/1000;
+    clk.textContent = String(Math.floor(e/60)).padStart(2,'0') + ':' + (e%60).toFixed(1).padStart(4,'0');
+    if(modeT > MODE_DUR){ startMode(manual ? mode : (mode+1)%3); }
+    requestAnimationFrame(loop);
+  }
+  modBtns.forEach(function(b){ b.addEventListener('click', function(){ manual = true; startMode(+b.dataset.m); }); });
+  startMode(0);
+  if(reduce){ for(var k=0;k<W/(3*dpr);k++){ audioCol(); } score = target; }
+  else requestAnimationFrame(loop);
+
+  /* ================= command palette ================= */
+  var items = [
+    ['About','#about','section'],['Research','#research','section'],['Publications','#publications','section'],
+    ['Journey','#journey','section'],['Contact','#contact','section'],
+    ['LinkedIn','https://www.linkedin.com/in/reacharnabdas/','link'],
+    ['Google Scholar','https://scholar.google.de/citations?user=Svh_lCMAAAAJ','link'],
+    ['ORCID','https://orcid.org/0000-0001-9715-1435','link'],
+    ['Gretchen AI','https://gretchen-ai.com/en/','link'],
+    ['GitHub','https://github.com/incredible-arnab','link']
+  ].concat(PUBS.map(function(p){ return [p.ti, p.u || '#publications', 'paper · '+p.y]; }));
+  var ck = document.getElementById('cmdk'), cq = document.getElementById('cq'), cl = document.getElementById('cl'), sel = 0, shown = [];
+  function render(){
+    var q = cq.value.toLowerCase();
+    shown = items.filter(function(i){ return i[0].toLowerCase().indexOf(q) > -1; }).slice(0, q ? 30 : 10);
+    sel = Math.min(sel, Math.max(0, shown.length-1));
+    cl.innerHTML = shown.map(function(i,n){
+      return '<li class="'+(n===sel?'sel':'')+'" data-n="'+n+'"><span>'+esc(i[0])+'</span><span class="h">'+i[2]+'</span></li>';
+    }).join('');
+  }
+  function go(i){
+    if(!i) return; close();
+    if(i[1].charAt(0)==='#') document.querySelector(i[1]).scrollIntoView({behavior: reduce?'auto':'smooth'});
+    else window.open(i[1], '_blank', 'noopener');
+  }
+  function open(){ ck.classList.add('open'); cq.value=''; sel=0; render(); setTimeout(function(){cq.focus();},10); }
+  function close(){ ck.classList.remove('open'); }
+  document.getElementById('kopen').addEventListener('click', open);
+  ck.addEventListener('click', function(e){ if(e.target===ck) close(); });
+  cl.addEventListener('click', function(e){ var li = e.target.closest('li'); if(li) go(shown[+li.dataset.n]); });
+  cq.addEventListener('input', function(){ sel=0; render(); });
+  document.addEventListener('keydown', function(e){
+    if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); ck.classList.contains('open') ? close() : open(); return; }
+    if(e.key === '/' && document.activeElement.tagName !== 'INPUT' && !ck.classList.contains('open')){ e.preventDefault(); pq.focus(); pq.scrollIntoView({block:'center'}); return; }
+    if(!ck.classList.contains('open')) return;
+    if(e.key==='Escape') close();
+    else if(e.key==='ArrowDown'){ e.preventDefault(); sel=(sel+1)%Math.max(1,shown.length); render(); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); sel=(sel-1+shown.length)%Math.max(1,shown.length); render(); }
+    else if(e.key==='Enter'){ e.preventDefault(); go(shown[sel]); }
+  });
+})();
+</script>
+</body>
+</html>
